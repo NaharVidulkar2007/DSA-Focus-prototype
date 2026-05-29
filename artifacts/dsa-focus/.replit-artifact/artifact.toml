@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "DSA Focus"
+version = "1.0.0"
+id = "artifacts/dsa-focus"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20548
+
+[services.development]
+run = "pnpm --filter @workspace/dsa-focus run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/dsa-focus", "run", "build" ]
+publicDir = "artifacts/dsa-focus/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20548"
+BASE_PATH = "/"

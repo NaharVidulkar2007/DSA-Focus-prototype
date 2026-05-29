@@ -1,0 +1,2 @@
+- [TanStack Router file-based routing in Vite SPA](tanstack-router-vite.md) — must use `@tanstack/router-plugin` in vite.config.ts; never manually assemble `routeTree.gen.ts`.
+- [Supabase env vars naming](supabase-env.md) — Vite apps use `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`; never `process.env`.
